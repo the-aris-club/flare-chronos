@@ -22,6 +22,14 @@ const nextConfig: NextConfig = {
           { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
         ],
       },
+      {
+        // One-time recovery after an origin change. Old Cloudflare 308 redirects
+        // stay in returning visitors' caches and loop on /_next/static assets.
+        // Visit /?purgeCache=1 to drop those entries, then load the site again.
+        source: '/:path*',
+        has: [{ type: 'query', key: 'purgeCache', value: '1' }],
+        headers: [{ key: 'Clear-Site-Data', value: '"cache"' }],
+      },
     ];
   },
   turbopack: {

@@ -72,6 +72,12 @@ Run these checks after the DNS change. Results from the first cutover are in bra
 
 Do not use `/health` on the main domain. That path belongs to the API host now. Re-point uptime monitors to `https://api.flare-chronos.resonance.io.vn/health`.
 
+If a visitor still sees an unstyled page after a host change, their browser cached
+old 308 redirects for `/_next/static/*`. Open
+`https://flare-chronos.resonance.io.vn/?purgeCache=1` once. The response carries
+`Clear-Site-Data: "cache"`, so the browser drops the stale entries. Load the site
+again to confirm the styles and scripts load.
+
 ## Rollback
 
 To return the frontend to the VPS, edit the DNS record for `flare-chronos.resonance.io.vn` back to `A 163.227.231.25` with proxy on. Then run `docker compose up -d` in `/opt/flare-chronos` to start the Workbench container. To roll back the API only, edit `/opt/flare-chronos/docker-compose.yml` (or set `TAG=vX.Y.Z-1` in `.env`) and run `docker compose up -d`.
