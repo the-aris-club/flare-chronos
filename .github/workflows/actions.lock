@@ -5,12 +5,12 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/auto-bump-version.yml':
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.3.0'
+        - 'astral-sh/setup-uv@v10.4.2'
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/cd.yml':
         - 'actions/checkout@v4.4.0'
         - 'appleboy/scp-action@v0.1.7'
-        - 'appleboy/ssh-action@v1.2.0'
+        - 'appleboy/ssh-action@v1.2.5'
         - 'docker/build-push-action@v6.19.2'
         - 'docker/login-action@v3.7.0'
         - 'docker/metadata-action@v5.10.0'
@@ -19,17 +19,17 @@ workflows:
         - 'actions/cache@v4.3.0'
         - 'actions/checkout@v4.4.0'
         - 'actions/setup-python@v5.6.0'
-        - 'astral-sh/setup-uv@v10.3.0'
+        - 'astral-sh/setup-uv@v10.4.2'
         - 'dorny/paths-filter@v3.0.2'
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/live-tests.yml':
         - 'actions/checkout@v4.4.0'
         - 'actions/setup-python@v5.6.0'
-        - 'astral-sh/setup-uv@v10.3.0'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/pr-hygiene.yml': []
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.3.0'
+        - 'astral-sh/setup-uv@v10.4.2'
         - 'changesets/action@v2.1.2'
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/secret-scan.yml': []
@@ -59,14 +59,14 @@ dependencies:
         commit: 'sha1-917f8b81dfc1ccd331fef9e2d61bdc6c8be94634'
         owner_id: 21979
         repo_id: 186096381
-    'appleboy/ssh-action@v1.2.0':
-        ref: 'v1.2.0'
-        commit: 'sha1-7eaf76671a0d7eec5d98ee897acda4f968735a17'
+    'appleboy/ssh-action@v1.2.5':
+        ref: 'v1.2.5'
+        commit: 'sha1-0ff4204d59e8e51228ff73bce53f80d53301dee2'
         owner_id: 21979
         repo_id: 186202082
-    'astral-sh/setup-uv@v10.3.0':
-        ref: 'v10.3.0'
-        commit: 'sha1-1c37ad07a6a961277cf70c0d37d6f313000f5884'
+    'astral-sh/setup-uv@v10.4.2':
+        ref: 'v10.4.2'
+        commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
     'changesets/action@v2.1.2':
