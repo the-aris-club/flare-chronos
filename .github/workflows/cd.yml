@@ -76,7 +76,7 @@ jobs:
           source: "deploy/docker-compose.yml"
           target: "/opt/flare-chronos/"
       - name: Deploy and smoke test
-        uses: appleboy/ssh-action@v1.2.0
+        uses: appleboy/ssh-action@v1.2.5
         env:
           TAG: ${{ github.ref_name }}
         with:
