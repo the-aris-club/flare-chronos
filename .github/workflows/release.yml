@@ -30,7 +30,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2.2.0
         with:
           bun-version: latest
-      - uses: astral-sh/setup-uv@v10.3.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.13"
           enable-cache: true
@@ -42,7 +42,7 @@ jobs:
         run: python3 scripts/check-docs.py --scan --require-tools
       - name: Create release PR or tag the release
         id: changesets
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           github-token: ${{ secrets.RELEASE_TOKEN }}
           version-script: bun run doc:version
